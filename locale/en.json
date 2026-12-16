@@ -1,0 +1,7 @@
+{
+  "meta": {
+    "title": "Delete conversation permanently",
+    "description": "Adds a Delete conversation… action to the sidebar session menu. The confirmation previews agent child sessions deleted with it; it stops live Agents and removes logs, derived caches, workspace accounting, and spill files while keeping ordinary forks.",
+    "detail": "docs/DETAIL.md"
+  }
+}

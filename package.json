@@ -1,43 +1,65 @@
 {
-  "name": "dsh-plugin-session-delete",
-  "version": "1.1.0",
-  "description": "Delete a DeepSeek Harness session permanently and with zero local residue: sidebar menu entry with confirmation, deletes agent-spawned child sessions with their parent (ordinary forks stay), stops running work, and clears the event log, workspace accounting, archive/pin sets, projection cache, and spill files.",
+  "name": "dsh-plugin-delete-conversation",
+  "version": "1.2.0",
+  "description": "Permanently delete a DeepSeek Harness conversation: a modal confirmation previews agent child sessions that are deleted too, stops live Agents, removes log/cache/workspace/spill residue, and keeps ordinary forks.",
   "type": "module",
   "main": "lib/index.js",
   "exports": {
     ".": "./lib/index.js",
     "./client": "./lib/client.js",
+    "./locale/*.json": "./locale/*.json",
+    "./icon": "./icon.svg",
     "./package.json": "./package.json"
   },
   "files": [
     "lib/index.js",
-    "lib/client.js"
+    "lib/client.js",
+    "cordis.patch.yml",
+    "locale",
+    "docs",
+    "icon.svg",
+    "README.md",
+    "LICENSE"
   ],
   "scripts": {
     "test": "node --test test/session-delete.test.mjs test/client.test.mjs"
   },
   "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
     "client": {
+      "platform": "web",
+      "immediately": true,
       "inject": [
-        "@deepseek-ai/dsh-client-ui-renderer"
-      ],
-      "platform": "web"
+        "@deepseek-ai/dsh-api-session-controller",
+        "@deepseek-ai/dsh-client-locale",
+        "@deepseek-ai/dsh-client-ui-context-menu",
+        "@deepseek-ai/dsh-client-ui-renderer",
+        "@deepseek-ai/dsh-client-ui-session",
+        "@deepseek-ai/dsh-client-ui-workspace"
+      ]
     }
   },
   "keywords": [
     "dsh",
+    "dsh-plugin",
     "deepseek-harness",
     "cordis",
     "plugin",
     "session",
+    "conversation",
     "delete"
   ],
+  "author": "马文智 (lengkuxiaomao)",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/Amano-Natsuki/dsh-session-delete.git"
+    "url": "git+https://github.com/lengkuxiaomao/mawenzhi-dsh-plugin-delete-conversation.git"
   },
+  "homepage": "https://github.com/lengkuxiaomao/mawenzhi-dsh-plugin-delete-conversation#readme",
   "engines": {
-    "node": ">=20"
+    "node": ">=20",
+    "dsh": "^0.3.0-rc.2"
   },
   "os": [
     "win32",

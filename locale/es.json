@@ -1,0 +1,7 @@
+{
+  "meta": {
+    "title": "Eliminar conversación permanentemente",
+    "description": "Añade Eliminar conversación… al menú de conversaciones de la barra lateral. Tras confirmar, detiene la conversación cargada en memoria y elimina definitivamente su registro, caché derivada y marcas de fijado/archivado.",
+    "detail": "docs/DETAIL.md"
+  }
+}

@@ -1,0 +1,7 @@
+{
+  "meta": {
+    "title": "Supprimer définitivement une conversation",
+    "description": "Ajoute « Supprimer la conversation… » au menu des conversations de la barre latérale. Après confirmation, arrête la conversation chargée en mémoire et supprime définitivement son journal, son cache dérivé et ses marques d’épinglage/archivage.",
+    "detail": "docs/DETAIL.md"
+  }
+}

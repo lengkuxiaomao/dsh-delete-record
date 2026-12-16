@@ -1,0 +1,7 @@
+{
+  "meta": {
+    "title": "永久删除对话",
+    "description": "在侧栏会话右键菜单中增加“删除对话…”。确认框会预览将一并删除的 Agent 子会话；确认后停止会话并清理日志、派生缓存、工作区账目与 spill 文件，普通 fork 会保留。",
+    "detail": "docs/DETAIL.md"
+  }
+}

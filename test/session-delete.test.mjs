@@ -365,6 +365,36 @@ test("deleting an agent child only takes its own subtree", async () => {
   assert.equal(await exists(dirs.grandchild), false);
 });
 
+test("delete retires a live Agent through its labeled DSH 0.3 lifecycle effect", async () => {
+  const home = process.env.DSH_HOME;
+  const headers = new Map([["root", header("root")]]);
+  const live = new Map();
+  const { ctx } = makeCtx(headers, { live });
+  addLive(live, "root");
+  await seedSession(home, "root");
+
+  let teardowns = 0;
+  const lifecycle = async () => {
+    teardowns += 1;
+    live.delete("root");
+  };
+  Object.defineProperty(lifecycle, Symbol.for("cordis.effect"), {
+    value: { label: "agentLoop.lifecycle(root)" }
+  });
+  const unrelated = async () => { throw new Error("must not be called"); };
+  Object.defineProperty(unrelated, Symbol.for("cordis.effect"), {
+    value: { label: "agentLoop.lifecycle(other)" }
+  });
+  ctx.registry = {
+    values: () => [{ fibers: [{ _disposables: [unrelated, lifecycle] }] }]
+  };
+
+  const result = await deleteSession(ctx, "root", options);
+  assert.equal(result.ok, true);
+  assert.equal(teardowns, 1);
+  assert.equal(live.has("root"), false, "lifecycle effect detached the session");
+});
+
 // --- HTTP route ------------------------------------------------------------
 
 test("route previews with GET, deletes with POST, and guards the method", async () => {
@@ -379,6 +409,7 @@ test("route previews with GET, deletes with POST, and guards the method", async 
   assert.equal(ctx.routes.length, 1);
   const route = ctx.routes[0];
   assert.equal(route.path, "/api/session-delete");
+  assert.equal(route.auth, "anonymous", "same-origin browser fetch is not cookie-authenticated");
 
   const preview = await callRoute(route, { method: "GET", url: "/api/session-delete?sessionId=root" });
   assert.equal(preview.status, 200);

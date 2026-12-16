@@ -1,0 +1,7 @@
+{
+  "meta": {
+    "title": "Unterhaltung endgültig löschen",
+    "description": "Fügt „Unterhaltung löschen…“ zum Unterhaltungsmenü der Seitenleiste hinzu. Nach Bestätigung wird eine im Speicher geladene Unterhaltung gestoppt und ihr Protokoll, ihr abgeleiteter Cache sowie Pin-/Archiv-Markierungen endgültig entfernt.",
+    "detail": "docs/DETAIL.md"
+  }
+}

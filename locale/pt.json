@@ -1,0 +1,7 @@
+{
+  "meta": {
+    "title": "Excluir conversa permanentemente",
+    "description": "Adiciona Excluir conversa… ao menu de conversas da barra lateral. Após a confirmação, interrompe a conversa carregada na memória e exclui definitivamente o registro, o cache derivado e as marcas de fixação/arquivamento.",
+    "detail": "docs/DETAIL.md"
+  }
+}
