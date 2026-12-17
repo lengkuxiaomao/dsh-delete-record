@@ -17,7 +17,8 @@ A DeepSeek Harness (DSH) plugin that permanently deletes **one** conversation fr
   - workspace accounting (`sessionIds`), archive and pin entries,
   - the session's localStorage keys in the browser.
 - Waits/retries briefly if a live writer still holds a file. Anything still locked is journaled and reaped at next start.
-- Does not delete the conversation currently shown in the main view, nor ordinary blank placeholders.
+- The conversation currently shown in the main view can also be deleted; the host stops its running work first.
+- Ordinary blank placeholders have no delete entry.
 - Uses an accessible dialog (focus is on Cancel, Escape and mask close, Tab stays in the dialog, described-by text and status/alert roles) and eight UI languages: zh, en, ja, es, fr, de, ru, pt.
 
 ## Requirements
@@ -66,7 +67,8 @@ MIT. Original work Copyright (c) 2026 Natsuki (Amano-Natsuki/dsh-session-delete)
 
 - 确认框会显示会话标题、不可恢复提示，以及 Host 返回的预览：将一并删除的 Agent 子会话数量（含运行中数量）和会保留的普通 fork 数量。
 - 确认后停止活动、退役内存中的 Agent，删除日志目录、投影缓存、spill 临时文件，清理 workspace 成员记录、归档/置顶集合和浏览器 localStorage。
-- 当前主视图打开的对话、空白占位不显示删除入口。
+- 当前主视图打开的对话也可以删除（会先停止其中运行中的工作）。
+- 空白占位不显示删除入口。
 - 已适配并实测 DSH Desktop `0.3.0-rc.2`，仅支持 JSONL 持久化后端。
 - 共享附件、其他会话里的引用和指向该会话的定时任务不会清理；删除不可撤销。
 

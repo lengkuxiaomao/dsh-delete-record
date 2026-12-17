@@ -187,7 +187,7 @@ function makeFetch({ preview, deletion }) {
   return { calls, impl };
 }
 
-test("context menu is absent for the current session and present for an ordinary row", async () => {
+test("context menu is present for the current main-view session and for an ordinary row, but not for a blank row", async () => {
   const factory = await loadFactory();
   const storage = makeStorage([]);
   const { impl } = makeFetch({ preview: { ok: true, exists: true }, deletion: { ok: true } });
@@ -196,11 +196,13 @@ test("context menu is absent for the current session and present for an ordinary
     storage,
     summary: {
       "session-1": { id: "session-1", displayTitle: "测试对话", running: false, blank: false, retainedBy: { mainView: 0 } },
-      "current": { id: "current", displayTitle: "当前", running: true, blank: false, retainedBy: { mainView: 1 } }
+      "current": { id: "current", displayTitle: "当前", running: true, blank: false, retainedBy: { mainView: 1 } },
+      "blank": { id: "blank", displayTitle: "新对话", running: false, blank: true, retainedBy: { mainView: 0 } }
     }
   });
   assert.equal(menu.length, 1);
-  assert.deepEqual(resolve("current"), [], "the conversation in the main view has no delete entry");
+  assert.equal(resolve("current").length, 1, "the conversation in the main view can be deleted");
+  assert.deepEqual(resolve("blank"), [], "a blank placeholder has no delete entry");
 });
 
 test("preview fills the confirmation and confirming deletes, clears session state and refreshes", async () => {
