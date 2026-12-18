@@ -1,4 +1,4 @@
-# dsh-plugin-delete-conversation
+# dshn-delete-conversation
 
 A DeepSeek Harness (DSH) plugin that permanently deletes **one** conversation from the sidebar, with a real modal confirmation and full local cleanup. It is a fusion of the MIT-licensed [Amano-Natsuki/dsh-session-delete](https://github.com/Amano-Natsuki/dsh-session-delete) cleanup code with a newer DSH 0.3 confirmation flow.
 
@@ -32,13 +32,13 @@ A DeepSeek Harness (DSH) plugin that permanently deletes **one** conversation fr
 The package is a normal DSH bundle (`dsh.bundle.patch`). From **Plugins → Add plugin**, paste:
 
 ```
-https://github.com/lengkuxiaomao/dsh-plugin-delete-conversation
+https://github.com/lengkuxiaomao/dshn-delete-conversation
 ```
 
 The plugin is intentionally not yet published to npm. With DSH CLI, install from the repository pinned to a commit:
 
 ```
-dsh plugin --profile desktop add "github:lengkuxiaomao/dsh-plugin-delete-conversation#<commit>"
+dsh plugin --profile desktop add "github:lengkuxiaomao/dshn-delete-conversation#<commit>"
 ```
 
 ## Fusion changes over upstream 1.1.0
