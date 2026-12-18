@@ -180,7 +180,7 @@ function makeFetch({ preview, deletion }) {
   const calls = [];
   const impl = async (url, options = {}) => {
     const method = options.method ?? "GET";
-    calls.push({ url, method, body: options.body });
+    calls.push({ url, method, body: options.body, credentials: options.credentials });
     const body = method === "GET" ? preview : deletion;
     return { ok: true, status: 200, json: async () => body };
   };
@@ -228,6 +228,7 @@ test("preview fills the confirmation and confirming deletes, clears session stat
 
   assert.equal(calls[0].method, "GET");
   assert.match(calls[0].url, /\/api\/session-delete\?sessionId=session-1$/);
+  assert.equal(calls[0].credentials, "same-origin");
   assert.match(harness.text(), /将同时删除 2 个 Agent 子会话（其中 1 个正在运行）/);
   assert.match(harness.text(), /另有 2 个普通 fork 子会话会保留/);
 
@@ -237,6 +238,7 @@ test("preview fills the confirmation and confirming deletes, clears session stat
   await flush();
 
   assert.equal(calls[1].method, "POST");
+  assert.equal(calls[1].credentials, "same-origin");
   assert.deepEqual(JSON.parse(calls[1].body), { sessionId: "session-1" });
   assert.equal(storage.map.has("dsh.conversation.session-session-1"), false);
   assert.equal(storage.map.has("dsh.conversation.session-child-1"), false);

@@ -150,7 +150,7 @@ function addLive(live, id, extra = {}) {
 }
 
 /** Invoke a registered HTTP route with a fake request/response pair. */
-async function callRoute(route, { method = "POST", url = "/api/session-delete", headers = {}, body } = {}) {
+async function callRoute(route, { method = "POST", url = "/api/session-delete", headers = {}, body, peer = { principal: { kind: "owner" } } } = {}) {
   const req = {
     method,
     url,
@@ -169,7 +169,7 @@ async function callRoute(route, { method = "POST", url = "/api/session-delete", 
       payload += chunk ?? "";
     }
   };
-  await route.handler(req, res);
+  await route.handler(req, res, peer);
   return { status: res.statusCode, json: payload === "" ? void 0 : JSON.parse(payload) };
 }
 
@@ -409,7 +409,16 @@ test("route previews with GET, deletes with POST, and guards the method", async 
   assert.equal(ctx.routes.length, 1);
   const route = ctx.routes[0];
   assert.equal(route.path, "/api/session-delete");
-  assert.equal(route.auth, "anonymous", "same-origin browser fetch is not cookie-authenticated");
+  assert.equal(route.auth, "required", "DSH WebServer must admit the route through the Connection");
+
+  const noPeer = await callRoute(route, { method: "GET", url: "/api/session-delete?sessionId=root", peer: null });
+  assert.equal(noPeer.status, 403, "an unauthenticated caller cannot reach the handler");
+  const notOwner = await callRoute(route, {
+    method: "GET",
+    url: "/api/session-delete?sessionId=root",
+    peer: { principal: { kind: "share-viewer" } }
+  });
+  assert.equal(notOwner.status, 403, "only the owner Peer may delete sessions");
 
   const preview = await callRoute(route, { method: "GET", url: "/api/session-delete?sessionId=root" });
   assert.equal(preview.status, 200);

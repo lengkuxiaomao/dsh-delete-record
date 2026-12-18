@@ -1,6 +1,6 @@
 {
   "name": "dsh-plugin-delete-conversation",
-  "version": "1.2.1",
+  "version": "1.2.2",
   "description": "Permanently delete a DeepSeek Harness conversation: a modal confirmation previews agent child sessions that are deleted too, stops live Agents, removes log/cache/workspace/spill residue, and keeps ordinary forks.",
   "type": "module",
   "main": "lib/index.js",
@@ -54,9 +54,9 @@
   "author": "马文智 (lengkuxiaomao)",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/lengkuxiaomao/mawenzhi-dsh-plugin-delete-conversation.git"
+    "url": "git+https://github.com/lengkuxiaomao/dsh-plugin-delete-conversation.git"
   },
-  "homepage": "https://github.com/lengkuxiaomao/mawenzhi-dsh-plugin-delete-conversation#readme",
+  "homepage": "https://github.com/lengkuxiaomao/dsh-plugin-delete-conversation#readme",
   "engines": {
     "node": ">=20",
     "dsh": "^0.3.0-rc.2"
